@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smart-student-lms
+  
+  datasource:
+    url: jdbc:h2:mem:smart_lms;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+# JWT Configuration settings
+jwt:
+  secret: 9a4f2c8d3b7a1e5f8c6b4d2e0f1a3c5b7e9f0a2c4e6d8b0a2c4e6d8a0b2c4e6d8
+  expiration: 86400000 # 24 Hours in Milliseconds
+
+# External Integrations (Gemini API, Cloudinary)
+gemini:
+  api:
+    url: https://generativetoolkit.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
+    key: ${GEMINI_API_KEY:mock-key-for-development}
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:demo}
+  api-key: ${CLOUDINARY_API_KEY:demo-key}
+  api-secret: ${CLOUDINARY_API_SECRET:demo-secret}
